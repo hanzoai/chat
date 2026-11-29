@@ -18,6 +18,7 @@ import { Picture } from './Picture.tsx'
 import { Prose } from './Prose.tsx'
 import { Think } from './Think.tsx'
 import { Tool } from './Tool.tsx'
+import { partsWithTools } from './toolText.ts'
 import { value } from './tree.ts'
 
 const OOPS = 'Something went wrong.'
@@ -71,21 +72,21 @@ export interface PartsProps {
 
 export const Parts = ({ message, busy = false }: PartsProps) => {
   const mine = message.role === 'user'
-  const parts = message.content
   const files = message.files
 
   // No parts is not an empty turn: every user turn and every older answer is a
   // plain string, and reading only `content` renders half a conversation blank.
-  const body =
-    !parts || parts.length === 0 ? (
-      message.text ? (
-        <Prose source={message.text} verbatim={mine} />
-      ) : null
-    ) : (
-      parts.map((part, i) => (
-        <Piece key={i} part={part} mine={mine} busy={busy && i === parts.length - 1} />
-      ))
-    )
+  // Both shapes take the same path, so a stored envelope gets the same card as
+  // one that just streamed in.
+  const held: Part[] = message.content?.length
+    ? message.content
+    : [{ type: 'text', text: message.text }]
+  // A person pasting JSON did not run a tool; only an answer can leak one.
+  const parts = mine ? held : partsWithTools(held)
+
+  const body = parts.map((part, i) => (
+    <Piece key={i} part={part} mine={mine} busy={busy && i === parts.length - 1} />
+  ))
 
   return (
     <>
