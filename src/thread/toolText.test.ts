@@ -28,6 +28,17 @@ test('a bare JSON tool envelope becomes a tool call, not prose', () => {
   assert.deepEqual(toolIn(source), { name: 'fs', args: '{"action":"list","path":""}' })
 })
 
+test('the exact leaked screenshot envelope is classified, not shown as text', () => {
+  const source = '{"tool":"fs","args":{"action":"list","path":"."}}'
+  assert.deepEqual(partsWithTools(text(source)), [
+    {
+      type: 'tool_call',
+      tool_call: { name: 'fs', args: '{"action":"list","path":"."}' },
+    },
+  ])
+  assert.deepEqual(toolIn(source), { name: 'fs', args: '{"action":"list","path":"."}' })
+})
+
 test('a fenced envelope is a tool call too', () => {
   const source = '```json\n{"tool":"query_sql","args":{"q":"select 1"}}\n```'
   assert.deepEqual(calls(partsWithTools(text(source))), [
