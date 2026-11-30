@@ -22,7 +22,7 @@ import react from '@vitejs/plugin-react'
  * 301 to the marketing site, so a proxied call came back as HTML and a JSON
  * parse failure rather than as the 404 it is.
  */
-const API = 'https://api.hanzo.ai'
+const API = process.env.VITE_HANZO_API || 'http://127.0.0.1:1234'
 
 /**
  * A single-page app has one document and many addresses, so every address that
