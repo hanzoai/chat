@@ -62,19 +62,12 @@ export const Root = () => {
 
   const foot = mine && user ? (
     <Account
-      name={user.name ?? user.username ?? user.email ?? 'Account'}
-      email={user.email}
-      avatar={user.avatar}
-      collapsed={!rail}
-      onSettings={preferences}
-      accountHref={api.iam.account}
+      person={user}
       onSignOut={signOut}
     />
   ) : (
     <Visitor
-      collapsed={!rail}
       onLogIn={signIn}
-      onSettings={preferences}
     />
   )
 
@@ -84,18 +77,17 @@ export const Root = () => {
       <Announce />
 
       <XStack flex={1} minHeight={0} position="relative">
-        <Rail
-          convos={convos.data ?? []}
-          activeId={here}
-          loading={convos.pending}
-          open={rail}
-          onOpenChange={setRail}
-          drawer={narrow}
-          title={brand.title}
-          onOpen={open}
-          onNew={fresh}
-          account={foot}
-        />
+      <Rail
+        convos={convos.data ?? []}
+        activeId={here}
+        loading={convos.pending}
+        open={rail}
+        onOpenChange={setRail}
+        drawer={narrow}
+        title={brand.title}
+        onOpen={open}
+        onNew={fresh}
+      />
 
         <YStack flex={1} minWidth={0} minHeight={0}>
           <Outlet context={frame} />

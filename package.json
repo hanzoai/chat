@@ -21,7 +21,18 @@
     "prepack": "pnpm pack:lib",
     "typecheck": "tsc --noEmit",
     "test": "node --test --experimental-strip-types \"src/**/*.test.ts\"",
+    "test:smoke": "playwright test",
     "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@hanzo/vite": "catalog:",
+    "@playwright/test": "^1.49.0",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
   },
   "dependencies": {
     "@hanzo/ai": "catalog:",
