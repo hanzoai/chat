@@ -3,7 +3,7 @@
   "version": "1.0.13",
   "type": "module",
   "license": "MIT",
-  "description": "Hanzo Chat \u2014 the client, on @hanzo/gui + @hanzo/ui.",
+  "description": "Hanzo Chat — the client, on @hanzo/gui + @hanzo/ui.",
   "packageManager": "pnpm@11.24.0",
   "files": [
     "dist"
@@ -21,6 +21,7 @@
     "prepack": "pnpm pack:lib",
     "typecheck": "tsc --noEmit",
     "test": "node --test --experimental-strip-types \"src/**/*.test.ts\"",
+    "test:e2e": "playwright test",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -41,6 +42,7 @@
   },
   "devDependencies": {
     "@hanzo/vite": "catalog:",
+    "@playwright/test": "^1.66.0",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
