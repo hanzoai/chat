@@ -9,6 +9,9 @@ catalogs:
     '@hanzo/ai':
       specifier: 0.6.16
       version: 0.6.16
+    '@hanzo/browser':
+      specifier: 0.1.0
+      version: 0.1.0
     '@hanzo/font':
       specifier: 1.9.3
       version: 1.9.3
@@ -117,6 +120,9 @@ importers:
         specifier: 'catalog:'
         version: 4.0.1(supports-color@8.1.1)
     devDependencies:
+      '@hanzo/browser':
+        specifier: 'catalog:'
+        version: 0.1.0
       '@hanzo/vite':
         specifier: 'catalog:'
         version: 0.1.4(react@19.2.8)(vite@8.2.2(@types/node@26.4.1)(terser@5.50.0))
@@ -518,6 +524,11 @@ packages:
     peerDependenciesMeta:
       react:
         optional: true
+
+  '@hanzo/browser@0.1.0':
+    resolution: {integrity: sha512-NLnxoM8+xewLlAhDUqjHsqDeK6jvHWonuYMrzrkz+ZzCcsRufgEm7pMfkMHWP/SntNcHxN62QHhMPPPYY54apg==}
+    engines: {node: '>=18.0.0'}
+    hasBin: true
 
   '@hanzo/data@1.2.4':
     resolution: {integrity: sha512-Phqf4boBMsXpLiABIVGM9DR+xlr0QPkl1yLvuWd7VS0UALeCUUz+Ce2dkkKNsqe2EpLgbiYzaYEmtguY0Tk0Sw==}
@@ -3766,6 +3777,8 @@ snapshots:
       '@hanzo/logo': 1.0.26(react@19.2.8)
     optionalDependencies:
       react: 19.2.8
+
+  '@hanzo/browser@0.1.0': {}
 
   '@hanzo/data@1.2.4(@hanzo/gui@8.3.1(react-dom@19.2.8(react@19.2.8))(react-native@0.87.0(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.87.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.8)(supports-color@8.1.1))(react@19.2.8))(react-dom@19.2.8(react@19.2.8))(react-native-svg@15.15.5(react-native@0.87.0(@babel/core@7.29.7(supports-color@8.1.1))(@react-native/metro-config@0.87.0(@babel/core@7.29.7(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.2.18)(react@19.2.8)(supports-color@8.1.1))(react@19.2.8))(react@19.2.8)':
     dependencies:
