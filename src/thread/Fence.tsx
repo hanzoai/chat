@@ -2,8 +2,23 @@
  * A fenced code block with interactive Artifact Canvas and Sandbox Runner affordance.
  */
 import { Sparkles } from '@hanzogui/lucide-icons-2'
+import { SizableText } from '@hanzo/ui'
 import { Code } from '@hanzo/ui/chat'
+import { useMemo } from 'react'
 import { artifactStore } from '../artifact/store.ts'
+import { tokenize, type TokenKind } from './highlight.ts'
+
+const TOKEN_COLOR: Partial<Record<TokenKind, string>> = {
+  comment: '#6a737d',
+  keyword: '#c792ea',
+  string: '#9ccc65',
+  number: '#f78c6c',
+  type: '#82aaff',
+}
+
+const MONO = {
+  fontFamily: 'var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)',
+} as const
 
 export interface FenceProps {
   /** The word after the backticks. Shown in the label bar. */
@@ -12,6 +27,8 @@ export interface FenceProps {
 }
 
 export const Fence = ({ language = 'text', value }: FenceProps) => {
+  const tokens = useMemo(() => tokenize(value, language), [value, language])
+
   const handleOpenSandbox = () => {
     artifactStore.open({
       title: `${language.toUpperCase()} Sandbox`,
@@ -24,7 +41,16 @@ export const Fence = ({ language = 'text', value }: FenceProps) => {
   return (
     <div style={{ position: 'relative', width: '100%' }}>
       <Code language={language || 'text'} value={value}>
-        {value}
+        {tokens.map((tok, i) => {
+          const color = TOKEN_COLOR[tok.kind]
+          return color ? (
+            <SizableText key={i} size="$1" lineHeight={20} style={{ ...MONO, color }}>
+              {tok.value}
+            </SizableText>
+          ) : (
+            tok.value
+          )
+        })}
       </Code>
       <button
         type="button"

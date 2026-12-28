@@ -43,7 +43,9 @@ import {
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react'
 import ReactMarkdown from 'react-markdown'
 import type { Components } from 'react-markdown'
+import rehypeKatex from 'rehype-katex'
 import remarkGfm from 'remark-gfm'
+import remarkMath from 'remark-math'
 
 import { Cite } from './Cite.tsx'
 import { Fence } from './Fence.tsx'
@@ -331,7 +333,11 @@ export const Markdown = ({ source: text }: MarkdownProps) => (
     automatic minimum is its own content, which pins the width straight back.
   */
   <YStack width="100%" maxWidth="100%" minWidth={0} flexShrink={1} gap="$3">
-    <ReactMarkdown remarkPlugins={[remarkGfm]} components={map}>
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm, remarkMath]}
+      rehypePlugins={[rehypeKatex]}
+      components={map}
+    >
       {text}
     </ReactMarkdown>
   </YStack>

@@ -14,6 +14,7 @@
  */
 import { client, ESTATE } from './origin.ts'
 import { keys } from './keys.ts'
+import { isLocalConvoId, listLocalConvos, mergeConvos } from './localHistory.ts'
 import { useRead } from './query.ts'
 import type { Convo } from './types.ts'
 
@@ -24,16 +25,21 @@ import type { Convo } from './types.ts'
  * appended to. `Convo` is the app's richer record, and the extra fields simply
  * are not answered here — a thread has no endpoint, model or tags on this wire.
  */
-export const useConvos = (enabled = true) =>
+export const useConvos = (enabled = true, remote = enabled) =>
   useRead<Convo[]>(
     keys.convos,
     async () => {
-      const threads = await client(ESTATE).threads.list()
-      return (threads as any[]).map((t: any) => ({
+      const local = listLocalConvos()
+      if (!remote) return local
+      const threads = await client(ESTATE)
+        .threads.list()
+        .catch(() => [])
+      const mapped = (threads as any[]).map((t: any) => ({
         conversationId: t.id,
         title: t.title ?? '',
         updatedAt: t.updatedAt,
       }))
+      return mergeConvos(mapped, local)
     },
     { enabled },
   )
@@ -46,7 +52,7 @@ export const useConvos = (enabled = true) =>
  * So this shares the list's cache entry and costs no second request.
  */
 export const useConvo = (id: string | null | undefined) => {
-  const list = useConvos(Boolean(id))
+  const list = useConvos(Boolean(id), Boolean(id) && !isLocalConvoId(id))
   const found = id ? list.data?.find((c) => c.conversationId === id) : undefined
   return { ...list, data: found }
 }

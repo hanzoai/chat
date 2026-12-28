@@ -18,6 +18,7 @@
  */
 import { client } from './origin.ts'
 import { keys } from './keys.ts'
+import { getLocalTurns, isLocalConvoId } from './localHistory.ts'
 import { useRead } from './query.ts'
 import type { Message } from './types.ts'
 
@@ -32,6 +33,9 @@ export const useTurns = (convoId: string | null | undefined) =>
   useRead<Message[]>(
     keys.turns(convoId ?? ''),
     async () => {
+      if (convoId && isLocalConvoId(convoId)) {
+        return getLocalTurns(convoId)
+      }
       const thread = await client().threads.get(convoId as string)
       let parent: string | null = null
       return ((thread as any)?.messages ?? []).map((m: any) => {
