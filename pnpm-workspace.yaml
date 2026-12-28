@@ -1,5 +1,6 @@
 catalog:
   '@hanzo/ai': '0.6.16'
+  '@hanzo/browser': '0.1.0'
   '@hanzo/font': '1.9.3'
   '@hanzo/gui': '8.3.1'
   '@hanzo/iam': '0.21.18'

@@ -134,6 +134,15 @@ pnpm test         # 39 assertions, node --test, no framework
 pnpm build
 ```
 
+For the static SPA smoke test against a local `hanzo-engine`-compatible endpoint (driven via `@hanzo/browser` over native CDP and `node --test`, no Playwright dependency):
+
+```sh
+VITE_HANZO_API=http://127.0.0.1:1234 pnpm build
+pnpm test:e2e     # set HANZO_BROWSER_BIN if Chrome/Chromium is not on a default path
+```
+
+Note: `src/thread/markdown.tsx` renders GitHub-flavored Markdown and fenced code blocks (`react-markdown` + `remark-gfm`); KaTeX math rendering is not currently wired.
+
 `noUnusedLocals` is on, so dead code fails the build — un-export a symbol and
 the compiler names it if nothing uses it. To prove the brand table without a
 browser, import `src/brand.ts` once per host with a stubbed
