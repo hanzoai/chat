@@ -21,6 +21,7 @@
     "prepack": "pnpm pack:lib",
     "typecheck": "tsc --noEmit",
     "test": "node --test --experimental-strip-types \"src/**/*.test.ts\"",
+    "test:e2e": "playwright test",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -31,16 +32,21 @@
     "@hanzo/ui": "catalog:",
     "@hanzogui/lucide-icons-2": "catalog:",
     "@hanzogui/next-theme": "catalog:",
+    "katex": "^0.19.4",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-hook-form": "catalog:",
     "react-markdown": "catalog:",
     "react-native-web": "catalog:",
     "react-router": "catalog:",
-    "remark-gfm": "catalog:"
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "catalog:",
+    "remark-math": "^6.0.0"
   },
   "devDependencies": {
     "@hanzo/vite": "catalog:",
+    "@playwright/test": "^1.66.1",
+    "@types/katex": "^0.16.8",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",

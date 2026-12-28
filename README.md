@@ -128,10 +128,11 @@ fork of that rather than a second copy of this.
 
 ```sh
 CI=true pnpm install --no-frozen-lockfile
-pnpm dev          # localhost:3090, /v1 proxied so calls stay same-origin
+pnpm dev          # localhost:3090, /v1 proxied so calls stay same-origin (honors VITE_HANZO_API)
 pnpm typecheck
-pnpm test         # 39 assertions, node --test, no framework
-pnpm build
+pnpm test         # node --test, no framework
+VITE_HANZO_API=http://127.0.0.1:1234 pnpm build
+pnpm test:e2e     # Playwright static SPA smoke tests against local 127.0.0.1:1234 API
 ```
 
 `noUnusedLocals` is on, so dead code fails the build — un-export a symbol and

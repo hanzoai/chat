@@ -4,6 +4,7 @@ import { Hanzo } from '@hanzo/ui'
 // estate's one way (`@hanzo/app` does the same) — import it once, here, and the
 // gui `--font-sans` token resolves to a real face instead of the system fallback.
 import '@hanzo/font/css'
+import 'katex/dist/katex.min.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 

@@ -52,7 +52,7 @@ export const Root = () => {
   const mine = standing === 'live'
 
   const models = useModels(mine)
-  const convos = useConvos(mine)
+  const convos = useConvos(true, mine)
 
   const open = useCallback((c: Convo) => navigate(`/c/${id(c)}`), [navigate])
   const fresh = useCallback(() => navigate('/'), [navigate])

@@ -17,6 +17,7 @@ import { useModels } from '../data/config.ts'
 import { useConvo } from '../data/convos.ts'
 import { requireLogin } from '../data/gate.ts'
 import { keys } from '../data/keys.ts'
+import { isLocalConvoId, saveLocalTurn } from '../data/localHistory.ts'
 import { useTurns } from '../data/messages.ts'
 import { invalidate } from '../data/query.ts'
 import * as store from '../data/store.ts'
@@ -191,21 +192,37 @@ export const Chat = () => {
     async (payload: Payload, reply: Reply) => {
       const said = spoken(reply)
       if (!said) return
-      const thread = await client(ESTATE)
-        .threads.record(
-          [
-            { role: 'user', content: payload.text },
-            { role: 'assistant', content: said },
-          ],
-          id ?? undefined,
-        )
-        .catch(() => null)
-      if (!thread) return
+      if (!isLocalConvoId(id)) {
+        const thread = await client(ESTATE)
+          .threads.record(
+            [
+              { role: 'user', content: payload.text },
+              { role: 'assistant', content: said },
+            ],
+            id ?? undefined,
+          )
+          .catch(() => null)
+        if (thread) {
+          invalidate(keys.convos)
+          if (!id) navigate(`/c/${thread}`, { replace: true })
+          return
+        }
+      }
+      const localId = saveLocalTurn({
+        id,
+        prompt: payload.text,
+        answer: said,
+        content: parts(reply).map(piece),
+      })
       invalidate(keys.convos)
-      if (!id) navigate(`/c/${thread}`, { replace: true })
+      invalidate(keys.turns(localId))
+      if (!id) navigate(`/c/${localId}`, { replace: true })
     },
     [id, navigate],
   )
+
+  const keepRef = useRef(keep)
+  keepRef.current = keep
 
   const ask = useCallback(
     (payload: Payload, said: readonly Message[]) => {
@@ -232,7 +249,7 @@ export const Chat = () => {
             store.busy.set(false)
             store.stop.set(null)
             artifactStore.updateTelemetry({ outputSummary: spoken(reply).slice(0, 200) })
-            if (whyEnded === 'done') void keep(payload, reply)
+            if (whyEnded === 'done') void keepRef.current(payload, reply)
           },
         },
       )
